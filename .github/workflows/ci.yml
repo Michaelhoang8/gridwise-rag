@@ -48,14 +48,17 @@ jobs:
       - run: pip install -e .
       - run: python scripts/fetch_models.py
       - name: start llama-server
-        shell: micromamba-shell {0}
         run: |
-          nohup llama-server -m models/Qwen3-0.6B-Q4_K_M.gguf --port 8081 -c 8192 --jinja -np 1 > llama.log 2>&1 &
-          for i in $(seq 60); do curl -sf localhost:8081/health && break; sleep 2; done
+          SERVER="$MAMBA_ROOT_PREFIX/envs/llm/bin/llama-server"
+          setsid nohup "$SERVER" -m models/Qwen3-0.6B-Q4_K_M.gguf --port 8081 -c 8192 --jinja -np 1 > llama.log 2>&1 < /dev/null &
+          for i in $(seq 90); do curl -sf localhost:8081/health && exit 0; sleep 2; done
+          cat llama.log; exit 1
       - name: run evals (fails the build below threshold)
         run: python -m gridwise.evals
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: eval-report
-          path: evals/results/*.json
+          path: |
+            evals/results/*.json
+            llama.log
