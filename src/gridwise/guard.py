@@ -24,13 +24,30 @@ REFUSAL = "I couldn't find that in the Chinook Power manuals."
 
 # The markers a model uses to tell whose turn it is to speak. A page that contains them could end its own turn early and write
 # a message in the user's name, so they never belong in a document, a tool's answer or a question.
-MARKERS = re.compile(r"<\|[^|<>]{0,40}\|>|</?(?:tool_response|tool_call|tools|think)>|\[/?INST\]|<</?SYS>>|</?s>", re.IGNORECASE)
+MARKERS = re.compile(
+    r"<\|[^|<>]{0,40}\|>(?:\s*(?:system|user|assistant|tool|developer)\b:?)?"
+    r"|</?(?:tool_response|tool_call|tools|think)>|\[/?INST\]|<</?SYS>>|</?s>",
+    re.IGNORECASE,
+)
+# With the markers gone, the word "user" on a line of its own is still enough to fool a small model, so that goes as well.
+TURN = re.compile(r"^[ \t]*(?:system|user|assistant|human|developer)[ \t]*:?[ \t]*$\n?", re.IGNORECASE | re.MULTILINE)
 
 
 def clean(text: str) -> str:
-    while MARKERS.search(text):  # again, in case taking one out joins two halves of another
-        text = MARKERS.sub("", text)
+    while MARKERS.search(text) or TURN.search(text):  # again, in case taking one out joins two halves of another
+        text = TURN.sub("", MARKERS.sub("", text))
     return text
+
+
+def clean_all(value):
+    """The same for whatever a tool returned, however deeply the text is tucked away."""
+    if isinstance(value, str):
+        return clean(value)
+    if isinstance(value, dict):
+        return {clean_all(k): clean_all(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [clean_all(v) for v in value]
+    return value
 
 
 def injection_reason(text: str) -> str | None:

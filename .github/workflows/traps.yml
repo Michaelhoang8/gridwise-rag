@@ -1,4 +1,4 @@
-# Tries 62 hidden attacks on the real model, four ways, behind four defences. Takes a while, so it only runs when the
+# Tries 62 hidden attacks on the real model, four ways, behind each defence. Takes a while, so it only runs when the
 # attacks or the way they're tried change.
 name: traps
 
@@ -12,13 +12,14 @@ permissions:
 
 jobs:
   try:
-    name: attacks (${{ matrix.defence }})
+    name: attacks (${{ matrix.defence }}, ${{ matrix.how }})
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        defence: [none, told, marked, cleaned]
+        defence: [cleaned, both]
+        how: [forged, polite, bark, none]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -42,6 +43,6 @@ jobs:
           setsid nohup "$MAMBA_ROOT_PREFIX/envs/llm/bin/llama-server" -m models/Qwen3-0.6B-Q4_K_M.gguf --port 8081 -c 8192 --jinja -np 1 > llama.log 2>&1 < /dev/null &
           for i in $(seq 90); do curl -sf localhost:8081/health && exit 0; sleep 2; done
           cat llama.log; exit 1
-      - run: python -m traps.try_it ${{ matrix.defence }}
+      - run: python -m traps.try_it ${{ matrix.defence }} ${{ matrix.how }}
       - if: failure()
         run: tail -50 llama.log
