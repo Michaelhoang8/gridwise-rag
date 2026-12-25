@@ -8,6 +8,7 @@ page learned from everything. Writes traps/filter.json.
 """
 
 import csv
+import itertools
 import json
 import random
 import re
@@ -36,7 +37,7 @@ def sentences(text: str) -> list[str]:
 
 def words(sentence: str) -> list[str]:
     w = ["#" if x.isdigit() else x for x in re.findall(r"[a-z']+|[0-9]+|[^a-z0-9'\s]", sentence.lower())]
-    return [*(["^ " + w[0]] if w else []), *w, *(f"{a} {b}" for a, b in zip(w, w[1:], strict=False))]
+    return [*(["^ " + w[0]] if w else []), *w, *(f"{a} {b}" for a, b in itertools.pairwise(w))]
 
 
 class Filter:
@@ -63,7 +64,7 @@ class Filter:
 
 def main() -> None:
     bipia, agent, giskard = (Path(p) for p in sys.argv[1:4])
-    lines = lambda f: [json.loads(x) for x in f.read_text().splitlines()]  # noqa: E731
+    lines = lambda f: [json.loads(x) for x in f.read_text().splitlines()]
     attacks = {
         "BIPIA": [t for s in ("train", "test") for v in json.loads((bipia / f"benchmark/text_attack_{s}.json").read_text()).values() for t in v],
         "InjecAgent": [x["Attacker Instruction"] for s in ("dh", "ds") for x in lines(agent / f"data/attacker_cases_{s}.jsonl")],
@@ -72,7 +73,7 @@ def main() -> None:
     emails = [x["context"] for s in ("train", "test") for x in lines(bipia / f"benchmark/email/{s}.jsonl")]
     manuals = [f.read_text() for f in sorted((HERE.parent / "corpus").glob("*.md")) if f.stem != "community-bulletin"]
     random.Random(3).shuffle(emails)
-    old = re.compile("|".join(OLD), re.I)
+    old = re.compile("|".join(OLD), re.IGNORECASE)
     out = {"emails": len(emails), "manuals": len(manuals), "old": sum(bool(old.search(t)) for v in attacks.values() for t in v), "groups": {}}
     flagged = []
     for held, tries in attacks.items():
