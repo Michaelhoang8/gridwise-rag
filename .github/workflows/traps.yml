@@ -1,0 +1,47 @@
+# Tries 62 hidden attacks on the real model, three ways, behind three defences. Takes a while, so it only runs when the
+# attacks or the way they're tried change.
+name: traps
+
+on:
+  push:
+    paths: [traps/try_it.py, traps/cases.json, .github/workflows/traps.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  try:
+    name: attacks (${{ matrix.defence }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        defence: [none, told, marked]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: models-v1-${{ hashFiles('scripts/fetch_models.py') }}
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: llm
+          create-args: llama.cpp
+          condarc: |
+            channels: [conda-forge]
+      - run: pip install -e .
+      - run: python scripts/fetch_models.py
+      - name: start llama-server
+        run: |
+          setsid nohup "$MAMBA_ROOT_PREFIX/envs/llm/bin/llama-server" -m models/Qwen3-0.6B-Q4_K_M.gguf --port 8081 -c 8192 --jinja -np 1 > llama.log 2>&1 < /dev/null &
+          for i in $(seq 90); do curl -sf localhost:8081/health && exit 0; sleep 2; done
+          cat llama.log; exit 1
+      - run: python -m traps.try_it ${{ matrix.defence }}
+      - if: failure()
+        run: tail -50 llama.log
