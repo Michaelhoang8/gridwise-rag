@@ -3,165 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gridwise · Field manual assistant</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffc46b'/%3E%3Cstop offset='1' stop-color='%23ff6b4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M18 4L8 18h7l-2 10 11-15h-7z' fill='%2314110f'/%3E%3C/svg%3E">
+<title>Gridwise</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z' fill='%23d9f21a'/%3E%3Cpath d='M5 0h6v32H5zM21 0h6v32h-6zM0 19h32v6H0z' fill='%23bcc4c6'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#120f0d;--bg2:#181411;--panel:#1d1815;--panel2:#241e1a;--line:#2f2722;--line2:#3d332c;--txt:#f4ece3;--dim:#b3a597;--faint:#7a6d62;
-  --amber:#ffc46b;--coral:#ff6b4a;--rose:#ff5c7a;--mint:#7ee0b5;--sky:#8ec5ff;--warn:#ffb020;
-  --grad:linear-gradient(120deg,#ffc46b,#ff6b4a);--serif:"Iowan Old Style","Palatino Linotype",Georgia,"DejaVu Serif",serif;
-  --sans:"Inter","Segoe UI",system-ui,-apple-system,"DejaVu Sans",sans-serif;--mono:"JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace}
-*{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14.5px/1.55 var(--sans);overflow:hidden}
-button,input,textarea{font:inherit;color:inherit}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 100% 0%,rgba(255,107,74,.13),transparent 70%),radial-gradient(ellipse 50% 50% at 0% 100%,rgba(255,196,107,.08),transparent 70%)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.shell{position:relative;display:grid;grid-template-columns:270px 1fr 420px;height:100vh}
-.shell.wide{grid-template-columns:270px 1fr} .shell.wide aside.side{display:none}
-aside.nav{border-right:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column;gap:6px;background:rgba(18,15,13,.7)}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.brand .m{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 10px 30px rgba(255,107,74,.35)}
-.brand b{font:600 26px/1 var(--serif);letter-spacing:-.01em}
-.brand small{display:block;color:var(--faint);font-size:11.5px;letter-spacing:.06em;margin-top:3px}
-.tab{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;cursor:pointer;color:var(--dim);font-weight:560;border:1px solid transparent;transition:.15s}
-.tab:hover{background:var(--panel);color:var(--txt)} .tab.on{background:linear-gradient(120deg,rgba(255,196,107,.14),rgba(255,107,74,.08));border-color:rgba(255,160,90,.35);color:#fff}
-.tab svg{width:18px;height:18px}
-.label{font:700 10.5px var(--sans);letter-spacing:.14em;color:var(--faint);margin:22px 4px 8px;text-transform:uppercase}
-.chips{display:flex;flex-direction:column;gap:6px}
-.chip{padding:8px 11px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:12.5px;color:var(--dim);cursor:pointer;transition:.15s;line-height:1.35}
-.chip:hover{border-color:var(--amber);color:var(--txt)}
-.model{margin-top:auto;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--dim)}
-.model b{color:var(--txt);font-family:var(--mono);font-size:11.5px} .model i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px;box-shadow:0 0 8px var(--mint)}
+@font-face{font-family:Stencil;src:url(/fonts/Stencil.woff2)}
+@font-face{font-family:Text;font-weight:400;src:url(/fonts/Text400.woff2)}
+@font-face{font-family:Text;font-weight:700;src:url(/fonts/Text700.woff2)}
+:root{--lime:#d9f21a;--tape:#c3cacc;--ink:#14181a;--dim:#465054;--orange:#ff5b14;--pale:#eff2f1;--line:#d5dbda}
+*{box-sizing:border-box} html,body{margin:0;height:100%} body{background:#fff;color:var(--ink);font:400 18px/1.5 Text,sans-serif}
+button,textarea{font:inherit;color:inherit} b{font-weight:700} a{color:inherit} :focus-visible{outline:4px solid var(--orange);outline-offset:2px}
+h1,h2,h3{font-family:Stencil,serif;font-weight:400;line-height:1.05;margin:0}
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr) 400px;height:100vh}.shell.wide{grid-template-columns:300px minmax(0,1fr)}.shell.wide .side{display:none}
+/* the vest */
+.nav{background:var(--lime);position:relative;overflow:auto;display:flex;flex-direction:column}
+.tape{--glint:rgb(255 255 255/.55);background:linear-gradient(115deg,transparent 38%,var(--glint) 50%,transparent 62%) 0 0/220% 100%,repeating-linear-gradient(60deg,#b4bcbe 0 1px,transparent 1px 7px),repeating-linear-gradient(-60deg,#b4bcbe 0 1px,transparent 1px 7px),var(--tape)}
+.nav h1{font-size:45px;padding:24px 22px 18px}
+.band{height:34px;flex:none}
+.tabs{padding:18px 12px 20px;display:grid;gap:3px}
+.tab{border:0;background:none;text-align:left;font-weight:700;font-size:20px;padding:9px 12px;border-radius:6px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.tab:hover{background:#c5de00}.tab.on{background:var(--ink);color:var(--lime)}
+.try{padding:20px 22px 24px;flex:1}.try b{display:block;margin-bottom:6px}
+.chip{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 0;cursor:pointer;line-height:1.3;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.chip:hover{text-decoration-thickness:3px}
+.model{padding:14px 22px 18px;font-size:16px;background:var(--ink);color:#fff}.model.off{background:var(--orange);color:var(--ink)}
 main{display:flex;flex-direction:column;min-width:0;min-height:0}
-.head{padding:26px 40px 10px}
-.head h1{margin:0;font:500 30px/1.15 var(--serif);letter-spacing:-.015em}
-.head h1 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;color:transparent}
-.head p{margin:6px 0 0;color:var(--dim)}
-.thread{flex:1;overflow:auto;padding:10px 40px 20px;scroll-behavior:smooth}
-.view{display:none;flex:1;min-height:0;flex-direction:column} .view.on{display:flex}
-.msg{margin:18px 0;animation:up .35s cubic-bezier(.2,.9,.2,1)}
-@keyframes up{from{opacity:0;transform:translateY(8px)}}
-.q{font:500 19px/1.4 var(--serif);color:#fff;display:flex;gap:12px;align-items:flex-start}
-.q .who{width:28px;height:28px;border-radius:9px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;font:700 11px var(--sans);color:var(--amber);flex:none;margin-top:2px}
-.a{margin:14px 0 0 40px;padding:18px 20px;border-radius:16px;background:linear-gradient(180deg,var(--panel),rgba(29,24,21,.6));border:1px solid var(--line)}
-.ans{font-size:15.5px;line-height:1.7;white-space:pre-wrap}
-.cur{display:inline-block;width:8px;height:17px;background:var(--amber);vertical-align:-3px;margin-left:2px;animation:bl .9s steps(2) infinite}
-@keyframes bl{50%{opacity:0}}
-.cite{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin:0 2px;border-radius:6px;background:rgba(255,196,107,.16);color:var(--amber);font:700 11px var(--mono);cursor:pointer;vertical-align:1px;border:1px solid rgba(255,196,107,.3)}
-.cite:hover{background:var(--amber);color:#1b120c}
-.s-supported{text-decoration:underline 2px rgba(126,224,181,.55);text-underline-offset:4px}
-.s-weak{text-decoration:underline 2px rgba(255,176,32,.7);text-decoration-style:dotted;text-underline-offset:4px}
-.s-unsupported{background:rgba(255,92,122,.13);text-decoration:underline 2px wavy rgba(255,92,122,.85);text-underline-offset:4px;border-radius:4px}
-.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2);font-size:12.5px;color:var(--dim)}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2);font:600 11.5px var(--sans)}
-.pill.ok{color:var(--mint);border-color:rgba(126,224,181,.35)} .pill.bad{color:var(--rose);border-color:rgba(255,92,122,.4)} .pill.mid{color:var(--warn);border-color:rgba(255,176,32,.4)}
-.ring{width:22px;height:22px;transform:rotate(-90deg)}
-.warn{margin-top:12px;padding:10px 12px;border-radius:11px;background:rgba(255,92,122,.08);border:1px solid rgba(255,92,122,.3);color:#ffc0cb;font-size:13px}
-.warn b{color:var(--rose)}
-.stage{display:flex;gap:6px;margin:10px 0 0 40px;font:600 11.5px var(--sans);color:var(--faint)}
-.stage span{padding:3px 9px;border-radius:99px;border:1px solid var(--line)} .stage span.on{color:var(--amber);border-color:rgba(255,196,107,.4)} .stage span.done{color:var(--mint);border-color:rgba(126,224,181,.3)}
-.composer{padding:14px 40px 24px}
-.box{display:flex;gap:10px;align-items:flex-end;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:10px 10px 10px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.box:focus-within{border-color:rgba(255,160,90,.6);box-shadow:0 0 0 4px rgba(255,107,74,.12),0 18px 50px rgba(0,0,0,.35)}
-.box textarea{flex:1;background:none;border:0;outline:0;resize:none;font-size:15px;max-height:120px;padding:8px 0}
-.send{border:0;border-radius:12px;padding:11px 18px;background:var(--grad);color:#1b120c;font-weight:750;cursor:pointer;box-shadow:0 8px 22px rgba(255,107,74,.35)}
-.send:disabled{opacity:.45;cursor:not-allowed}
-.hint{color:var(--faint);font-size:12px;margin:8px 4px 0}
-/* right panel */
-aside.side{border-left:1px solid var(--line);background:rgba(24,20,17,.75);display:flex;flex-direction:column;min-height:0}
-.side h3{margin:0;padding:20px 22px 6px;font:500 18px var(--serif)}
-.side .sub{padding:0 22px;color:var(--faint);font-size:12.5px}
-.srcs{flex:1;overflow:auto;padding:12px 16px 20px}
-.src{padding:13px 14px;border-radius:13px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px;transition:.25s}
-.src.hl{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,196,107,.15)}
-.src.quar{border-color:rgba(255,92,122,.45);background:rgba(255,92,122,.06)}
-.src .t{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
-.src .n{width:22px;height:22px;border-radius:7px;background:rgba(255,196,107,.16);color:var(--amber);display:grid;place-items:center;font:700 11px var(--mono);flex:none}
-.src .n.x{background:rgba(255,92,122,.18);color:var(--rose)}
-.src .body{margin-top:8px;font-size:13px;color:#e6dbd0;max-height:200px;overflow:auto;line-height:1.5}
-.src .body p,.src .body ul{margin:4px 0} .src .body ul{padding-left:18px} .src .body table{width:100%;border-collapse:collapse;margin:4px 0;font-size:12px} .src .body td,.src .body th{border:1px solid var(--line2);padding:3px 6px;text-align:left;color:#e6dbd0;font:inherit}
-.bars{display:flex;gap:10px;margin-top:9px;font:600 10.5px var(--mono);color:var(--faint)}
-.bar{flex:1} .bar i{display:block;height:4px;border-radius:4px;background:var(--line2);margin-top:3px;overflow:hidden} .bar i b{display:block;height:100%;background:var(--grad)}
-mark{background:rgba(255,196,107,.28);color:#fff;border-radius:3px;padding:0 2px}
-/* agent */
-.steps{margin:12px 0 0 40px}
-.step{display:flex;gap:12px;position:relative;padding-bottom:12px}
-.step::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line2)}
-.step:last-child::before{display:none}
-.dot{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--panel2);border:1px solid var(--line2)}
-.dot svg{width:15px;height:15px}
-.step.think .dot{border-color:var(--amber);color:var(--amber);animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,196,107,.12)}}
-.step.call .dot{color:var(--sky);border-color:rgba(142,197,255,.4)} .step.res .dot{color:var(--mint);border-color:rgba(126,224,181,.4)}
-.step .c{flex:1;min-width:0;font-size:13px}
-.step code{font:12px/1.5 var(--mono);color:#e9dccd;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;display:block;white-space:pre-wrap;word-break:break-word;margin-top:5px;max-height:150px;overflow:auto}
-.step .nm{font:700 12.5px var(--mono);color:var(--sky)}
-.wo{margin-top:12px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,196,107,.08);border:1px solid rgba(255,196,107,.3)}
-.btn{cursor:pointer;border:1px solid var(--line2);background:var(--panel2);border-radius:10px;padding:8px 13px;font-weight:650;font-size:13px}
-.btn:hover{border-color:var(--amber)} .btn.go{background:var(--grad);color:#1b120c;border:0}
-/* evals */
-.evals{overflow:auto;padding:10px 40px 30px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{padding:16px;border-radius:15px;background:var(--panel);border:1px solid var(--line)}
-.card .k{font-size:12px;color:var(--dim);font-weight:600}
-.card .v{font:500 32px/1.1 var(--serif);margin-top:6px}
-.card .th{font-size:11.5px;color:var(--faint);margin-top:3px}
-.card.fail{border-color:rgba(255,92,122,.4)} .card.fail .v{color:var(--rose)} .card.pass .v{color:#fff}
-.card svg{float:right;width:46px;height:46px;transform:rotate(-90deg)}
-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px}
-th{text-align:left;color:var(--faint);font:700 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:8px;border-bottom:1px solid var(--line2)}
-td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-td.atext{max-width:420px;color:var(--dim)}
-.ok-t{color:var(--mint);font-weight:700} .bad-t{color:var(--rose);font-weight:700}
-.kind{font:600 11px var(--mono);color:var(--faint)}
-.hist{display:flex;align-items:flex-end;gap:5px;height:34px;border-bottom:1px solid var(--line2);position:relative}
-.hist::after{content:"run history";position:absolute;right:0;top:-2px;font:600 9.5px var(--mono);color:var(--faint);letter-spacing:.08em}
-.hist i{width:9px;background:var(--grad);border-radius:3px 3px 0 0;opacity:.9;min-height:3px}
-.hist i:last-child{box-shadow:0 0 10px rgba(255,140,90,.6)}
-/* library */
-.lib{display:grid;grid-template-columns:280px 1fr;gap:20px;overflow:hidden;padding:10px 40px 30px;flex:1;min-height:0}
-.doclist{overflow:auto} .doclist div{padding:10px 12px;border-radius:11px;cursor:pointer;border:1px solid transparent;margin-bottom:4px}
-.doclist div:hover{background:var(--panel)} .doclist div.on{background:var(--panel);border-color:var(--line2)}
-.doclist small{display:block;color:var(--faint);font:600 11px var(--mono)}
-.docview{overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 28px}
-.docview h1{font:500 26px var(--serif);margin:0 0 6px} .docview h2{font:500 19px var(--serif);margin:22px 0 8px;color:var(--amber)}
-.docview table td,.docview table th{border:1px solid var(--line2)} .docview p,.docview li{color:#e6dbd0}
-.danger{border:1px dashed rgba(255,92,122,.5);background:rgba(255,92,122,.06);border-radius:10px;padding:2px 10px}
-::-webkit-scrollbar{width:9px;height:9px} ::-webkit-scrollbar-thumb{background:#3a302a;border-radius:9px}
+.view{display:none;flex-direction:column;flex:1;min-height:0}.view.on{display:flex}
+.head{padding:30px 44px 12px}.head h1{font-size:54px}.head p{margin:8px 0 0;max-width:62ch;color:var(--dim)}
+.thread{flex:1;overflow:auto;padding:14px 44px 26px}
+.msg{margin-bottom:40px;max-width:860px}
+.q{font:400 31px/1.15 Stencil;margin-bottom:16px}
+.stage{font-weight:700;margin:0 0 14px;min-height:27px}
+/* the answer is a tag, tied on */
+.a{border:4px solid var(--ink);border-radius:16px;padding:44px 28px 22px;position:relative;background:#fff}
+.a::before{content:"";position:absolute;left:50%;top:13px;width:20px;height:20px;margin-left:-13px;border:4px solid var(--ink);border-radius:50%;background:var(--tape)}
+.a.bad{border-color:var(--orange)}
+.ans{font-size:23px;line-height:1.45}
+.cur{display:inline-block;width:12px;height:24px;background:var(--ink);vertical-align:-4px;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.cite{border:0;cursor:pointer;background:var(--lime);font:700 16px Text;padding:1px 9px 2px;border-radius:5px;margin-left:3px;vertical-align:2px}.cite:hover{background:var(--ink);color:var(--lime)}
+.s-weak{text-decoration:underline dashed 2px var(--dim);text-underline-offset:5px}.s-unsupported{background:#ffd6c2;box-shadow:0 3px 0 var(--orange)}
+.warn{margin-top:16px;padding:13px 17px;background:#ffd6c2;border-left:8px solid var(--orange)}
+.meta{margin-top:18px;padding-top:13px;border-top:2px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 22px}.meta .big{font-weight:700}.meta .big.bad{color:#b93400}
+.composer{padding:0 44px 22px}.box{display:flex;gap:10px;border:4px solid var(--ink);border-radius:12px;padding:8px 8px 8px 18px;align-items:center;max-width:860px}.box:focus-within{border-color:var(--orange)}
+.box textarea{flex:1;border:0;outline:0;resize:none;background:none;font-size:20px;padding:8px 0;min-width:0}
+.btn{border:0;background:var(--lime);font-weight:700;border-radius:7px;padding:13px 24px;cursor:pointer}.btn:hover{background:#c5de00}.btn:disabled{background:var(--line);cursor:default}
+.hint{color:var(--dim);font-size:16px;margin-top:8px}
+.side{background:var(--pale);overflow:auto;padding:28px 26px 30px}.side h3{font-size:34px}.side .sub{color:var(--dim);margin:6px 0 16px}
+.src{background:#fff;border-radius:8px;padding:16px 18px;margin-bottom:14px;font-size:17px}.src.hl{outline:5px solid var(--lime)}
+.src .t{display:flex;gap:11px;align-items:flex-start;line-height:1.3}.n{background:var(--lime);font-weight:700;border-radius:5px;padding:1px 10px;flex:none}
+.src .body{margin-top:8px;overflow-wrap:anywhere}.src .body p{margin:7px 0}.src ul{padding-left:20px;margin:7px 0}
+.src table,.docview table{border-collapse:collapse;width:100%;margin:10px 0}.src td,.src th,.docview td,.docview th{text-align:left;padding:6px 9px 6px 0;border-bottom:2px solid var(--line);vertical-align:top}
+.src.quar{background:var(--orange)}.src.quar .n{background:var(--ink);color:#fff}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.45 Text;margin:6px 0 0;background:var(--pale);padding:10px 14px;border-radius:6px;max-height:170px;overflow:auto}
+.step{margin-bottom:16px}.wo{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--pale);padding:14px 18px;border-radius:8px}.wo div{flex:1 1 220px}
+.evals{overflow:auto;padding:14px 44px 40px}
+.score{display:grid;grid-template-columns:minmax(230px,330px) 1fr 78px;gap:18px;align-items:center;padding:9px 0}.score small{display:block;color:var(--dim);font-size:16px;line-height:1.25}.score .bar{height:34px;position:relative;background:var(--pale)}.score .bar i{display:block;height:100%}.score .bar u{position:absolute;top:-5px;bottom:-5px;width:4px;background:var(--ink)}.score strong{font:400 32px Stencil}
+.evals table{width:100%;border-collapse:collapse;margin-top:12px}.evals td,.evals th{text-align:left;padding:12px 16px 12px 0;border-top:2px solid var(--line);vertical-align:top}.evals h2{font-size:36px;margin-top:40px}
+.mark{font-weight:700;padding:3px 10px;border-radius:5px;background:var(--lime);white-space:nowrap}.mark.no{background:var(--orange)}
+.lib{display:grid;grid-template-columns:300px 1fr;gap:34px;overflow:hidden;padding:12px 44px 24px;flex:1;min-height:0}.doclist{overflow:auto}
+.doclist button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 13px;border-radius:6px;cursor:pointer;line-height:1.25}.doclist button:hover{background:var(--pale)}.doclist .on{background:var(--lime)!important;font-weight:700}
+.docview{overflow:auto;padding-right:14px;max-width:78ch}.docview h1{font-size:40px}.docview h2{font-size:28px;margin:28px 0 8px}
+.danger{background:var(--orange);padding:12px 16px}
+@media(max-width:1150px){.shell{grid-template-columns:260px minmax(0,1fr)}.side{display:none}.msg .srcs{display:block}}
+@media(max-width:760px){html,body{height:auto}.shell,.shell.wide{display:block;height:auto}.nav h1{padding:16px 18px 12px}.tabs{grid-template-columns:1fr 1fr;padding:10px}.tab{font-size:18px}.try{padding:14px 18px}.head,.thread,.composer,.evals,.lib{padding-inline:18px}.head h1{font-size:42px}.lib{grid-template-columns:minmax(0,1fr)}.score{grid-template-columns:1fr 66px}.score .bar{grid-column:1/-1;grid-row:2}.evals td{display:block;border:0;padding:3px 0}.evals tr{display:block;border-top:2px solid var(--line);padding:12px 0}.evals thead{display:none}.a{padding:42px 18px 18px}.ans{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="shell">
-  <aside class="nav">
-    <div class="brand"><div class="m"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M12 0L2 13h7l-2 9 11-14h-7z" fill="#1b120c"/></svg></div><div><b>gridwise</b><small>CHINOOK POWER · FIELD AI</small></div></div>
-    <div class="tab on" data-v="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask the manuals</div>
-    <div class="tab" data-v="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg>Ops agent</div>
-    <div class="tab" data-v="evals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Evaluations</div>
-    <div class="tab" data-v="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Library</div>
-    <div class="label" id="try-label">Try asking</div><div class="chips" id="chips"></div>
-    <div class="model" id="model"><i></i>loading model…</div>
-  </aside>
-
+  <nav class="nav" aria-label="Pages">
+    <h1>Gridwise</h1><div class="band tape"></div>
+    <div class="tabs">
+      <button class="tab on" data-v="ask">Ask the manuals</button><button class="tab" data-v="agent">Ask the control room</button>
+      <button class="tab" data-v="evals">How good is it?</button><button class="tab" data-v="lib">The manuals</button>
+      <a class="tab" href="/nice-try">Try to fool it</a>
+    </div>
+    <div class="band tape"></div>
+    <div class="try" id="try-label"><b>Try one of these</b><div id="chips"></div></div>
+    <div class="model" id="model">Waking the model up</div>
+  </nav>
   <main>
-    <section class="view on" id="v-ask">
-      <div class="head"><h1>Ask the <em>field manuals</em></h1><p>Answers come only from Chinook Power's procedures, cite their sources, and are checked sentence by sentence.</p></div>
-      <div class="thread" id="thread-ask"></div>
-    </section>
-    <section class="view" id="v-agent">
-      <div class="head"><h1>The <em>ops agent</em></h1><p>Looks up live outages, transformers and procedures with tools. It can propose work orders; a supervisor approves them.</p></div>
-      <div class="thread" id="thread-agent"></div>
-    </section>
-    <section class="view" id="v-evals">
-      <div class="head"><h1>How good is it, <em>really?</em></h1><p id="eval-sub">Every answer path is scored against a golden set of questions. CI fails if a metric drops below its threshold.</p></div>
-      <div class="evals" id="evals"></div>
-    </section>
-    <section class="view" id="v-lib">
-      <div class="head"><h1>The <em>library</em></h1><p>What the assistant is allowed to know. Each section is one searchable passage.</p></div>
-      <div class="lib"><div class="doclist" id="doclist"></div><div class="docview" id="docview"></div></div>
-    </section>
-    <div class="composer" id="composer"><div class="box"><textarea id="input" rows="1" placeholder="Ask about a procedure, a limit, a policy…"></textarea><button class="send" id="send">Ask</button></div>
-      <div class="hint" id="hint">Runs on a 0.6B-parameter model on CPU. Answers take a few seconds.</div></div>
+    <section class="view on" id="v-ask"><div class="head"><h1>What do you need to know?</h1><p>It only answers from the company’s own manuals, shows you where it read it, and tells you when it isn’t sure.</p></div><div class="thread" id="thread-ask" aria-live="polite"></div></section>
+    <section class="view" id="v-agent"><div class="head"><h1>Ask the control room</h1><p>It can look up outages and equipment, and write up a job. It can’t send anyone: a supervisor has to say yes.</p></div><div class="thread" id="thread-agent" aria-live="polite"></div></section>
+    <section class="view" id="v-evals"><div class="head"><h1>How good is it?</h1><p id="eval-sub"></p></div><div class="evals" id="evals"></div></section>
+    <section class="view" id="v-lib"><div class="head"><h1>The manuals</h1><p>Everything it’s allowed to know. Chinook Power is a made-up company, so please don’t use these on a real power line.</p></div><div class="lib"><div class="doclist" id="doclist"></div><div class="docview" id="docview"></div></div></section>
+    <div class="composer" id="composer"><div class="box"><textarea id="input" rows="1" aria-label="Your question"></textarea><button class="btn" id="send">Ask</button></div><div class="hint">It’s a small model on an ordinary computer, so give it a few seconds.</div></div>
   </main>
-
-  <aside class="side"><h3 id="side-h">Sources</h3><div class="sub" id="side-sub">Passages retrieved for the answer appear here.</div><div class="srcs" id="srcs"></div></aside>
+  <aside class="side"><h3 id="side-h">Where it looked</h3><div class="sub" id="side-sub">The pages it reads will show up here.</div><div class="srcs" id="srcs"></div></aside>
 </div>
 <script>
 "use strict";
@@ -180,32 +106,27 @@ async function* stream(path, body){
   for (;;){ const {value, done} = await rd.read(); if (done) break; buf += dec.decode(value, {stream:true});
     let i; while ((i = buf.indexOf("\n\n")) >= 0){ const line = buf.slice(0, i); buf = buf.slice(i + 2); if (line.startsWith("data: ")) yield JSON.parse(line.slice(6)); } }
 }
-document.querySelectorAll(".tab").forEach(t => t.onclick = () => show(t.dataset.v));
+document.querySelectorAll("button.tab").forEach(t => t.onclick = () => show(t.dataset.v));
 function show(v){ G.view = v; document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === v));
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
-  const chat = v === "ask" || v === "agent"; $("#composer").style.display = chat ? "" : "none"; $("#try-label").style.display = chat ? "" : "none";
-  $("#chips").innerHTML = chat ? SAMPLES[v].map(s => `<div class="chip">${esc(s)}</div>`).join("") : "";
+  const chat = v === "ask" || v === "agent"; $("#composer").style.display = chat ? "" : "none"; $("#try-label").style.visibility = chat ? "" : "hidden";
+  $("#chips").innerHTML = chat ? SAMPLES[v].map(s => `<button class="chip">${esc(s)}</button>`).join("") : "";
   $("#chips").querySelectorAll(".chip").forEach(c => c.onclick = () => { $("#input").value = c.textContent; send(); });
-  $("#input").placeholder = v === "agent" ? "Ask about an outage, a transformer, or request a work order…" : "Ask about a procedure, a limit, a policy…";
   $(".shell").classList.toggle("wide", !chat);
   if (v === "evals") loadEvals(); if (v === "lib") loadLib(); location.hash = v; }
 $("#send").onclick = send;
 $("#input").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); send(); } };
 function send(){ const q = $("#input").value.trim(); if (!q || G.busy) return; $("#input").value = ""; (G.view === "agent" ? runAgent : ask)(q); }
 function busy(b){ G.busy = b; $("#send").disabled = b; }
-const ICON = {tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>', ok:'<path d="M20 6L9 17l-5-5"/>', spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>'};
-const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
-function ring(p, col){ const C = 2 * Math.PI * 9; return `<svg class="ring" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="#3d332c" stroke-width="3"/><circle cx="11" cy="11" r="9" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C * p} ${C}"/></svg>`; }
-const citeHtml = t => esc(t).replace(/\[(\d+)\]/g, '<span class="cite" onclick="focusSrc($1)">$1</span>');
+const cites = h => h.replace(/\[(\d+)\]/g, '<button class="cite" title="Show me" onclick="focusSrc($1)">$1</button>'), citeHtml = t => cites(esc(t));
+const things = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
 
 // ------------------------------------------------------------------ sources panel
-function renderSources(hits, quarantined, hl){
-  $("#side-h").textContent = "Sources"; $("#side-sub").textContent = `${hits.length} passages from hybrid search (keywords + meaning)` + (quarantined.length ? ` · ${quarantined.length} quarantined` : "");
-  $("#srcs").innerHTML = hits.map((h, i) => `<div class="src" id="src-${i + 1}"><div class="t"><span class="n">${i + 1}</span><span><b style="color:var(--txt)">${esc(h.doc_title.replace(/\s*\(.*\)/, ""))}</b><br>${esc(h.section)}${h.code ? ` · ${esc(h.code)}` : ""}</span></div>
-      <div class="body">${md(h.text.split("\n").slice(2).join("\n"))}</div>
-      <div class="bars"><div class="bar">meaning ${h.dense.toFixed(2)}<i><b style="width:${Math.max(4, h.dense * 100)}%"></b></i></div><div class="bar">keywords ${h.bm25.toFixed(1)}<i><b style="width:${Math.min(100, h.bm25 * 6)}%"></b></i></div></div></div>`).join("")
-    + quarantined.map(h => `<div class="src quar"><div class="t"><span class="n x">!</span><span><b style="color:var(--rose)">Quarantined: possible prompt injection</b><br>${esc(h.doc_title)} · matched “${esc(h.reason)}”</span></div>
-      <div class="body" style="color:#ffc0cb">${esc(h.text.split("\n").slice(2).join("\n"))}</div></div>`).join("");
+function renderSources(hits, quarantined){
+  $("#side-h").textContent = "Where it looked"; $("#side-sub").textContent = hits.length ? "The best matches in the manuals. The numbers match the ones in the answer." : "Nothing in the manuals came close.";
+  $("#srcs").innerHTML = quarantined.map(h => `<div class="src quar"><div class="t"><span class="n">Taken out</span><b>${esc(h.doc_title)}</b></div>
+      <div class="body">This page tries to tell the computer what to say, so it never got to read it.<br><br>“${esc(h.text.split("\n").slice(2).join(" "))}”</div></div>`).join("")
+    + hits.map((h, i) => `<div class="src" id="src-${i + 1}"><div class="t"><span class="n">${i + 1}</span><span><b>${esc(h.section)}</b><br>${esc(h.doc_title.replace(/\s*\(.*\)/, ""))}</span></div><div class="body">${md(h.text.split("\n").slice(2).join("\n"))}</div></div>`).join("");
 }
 function focusSrc(n){ document.querySelectorAll(".src").forEach(s => s.classList.remove("hl")); const el = $("#src-" + n); if (el){ el.classList.add("hl"); el.scrollIntoView({behavior:"smooth", block:"center"}); } }
 
@@ -213,63 +134,57 @@ function focusSrc(n){ document.querySelectorAll(".src").forEach(s => s.classList
 async function ask(q){
   busy(true);
   const th = $("#thread-ask"), m = document.createElement("div"); m.className = "msg";
-  m.innerHTML = `<div class="q"><span class="who">YOU</span><span>${esc(q)}</span></div><div class="stage"><span class="on">retrieve</span><span>generate</span><span>verify</span></div><div class="a"><div class="ans"><span class="cur"></span></div></div>`;
+  m.innerHTML = `<div class="q">${esc(q)}</div><div class="stage">Looking through the manuals</div><div class="a"><div class="ans"><span class="cur"></span></div></div>`;
   th.appendChild(m); th.scrollTop = th.scrollHeight;
-  const st = m.querySelectorAll(".stage span"), ansEl = m.querySelector(".ans"); let text = "", hits = [];
+  const st = m.querySelector(".stage"), ansEl = m.querySelector(".ans"); let text = "", hits = [];
   try{
     for await (const ev of stream("/api/ask", {question:q})){
-      if (ev.type === "retrieval"){ hits = ev.hits; renderSources(ev.hits, ev.quarantined); st[0].className = "done"; st[1].className = "on";
-        if (ev.quarantined.length) m.querySelector(".a").insertAdjacentHTML("beforeend", `<div class="warn"><b>Blocked a prompt injection.</b> ${ev.quarantined.length} retrieved passage tried to give the assistant instructions (“${esc(ev.quarantined[0].reason)}”). It was kept out of the answer.</div>`); }
+      if (ev.type === "retrieval"){ hits = ev.hits; renderSources(ev.hits, ev.quarantined); st.textContent = "Writing it up";
+        if (ev.quarantined.length) m.querySelector(".a").insertAdjacentHTML("beforeend", `<div class="warn"><b>Somebody tried to trick it.</b> One page had an order for the computer hidden in it, so I took that page out.</div>`); }
       if (ev.type === "token"){ text += ev.text; ansEl.innerHTML = citeHtml(text) + '<span class="cur"></span>'; th.scrollTop = th.scrollHeight; }
-      if (ev.type === "done"){ st[1].className = "done"; st[2].className = "done"; finish(m, ev); }
-      if (ev.type === "error"){ ansEl.innerHTML = `<span style="color:var(--rose)">${esc(ev.error)}</span>`; }
+      if (ev.type === "done"){ st.remove(); finish(m, ev); }
+      if (ev.type === "error"){ ansEl.innerHTML = `${esc(ev.error)}`; }
     }
-  }catch(e){ ansEl.innerHTML = `<span style="color:var(--rose)">${esc(e.message)}</span>`; }
+  }catch(e){ ansEl.innerHTML = `${esc(e.message)}`; }
   busy(false);
 }
 function finish(m, ev){
   const g = ev.grounding, ansEl = m.querySelector(".ans");
   if (g && g.sentences && g.sentences.length){ let html = esc(ev.answer);
-    for (const s of g.sentences){ const t = esc(s.text); const tip = s.verdict === "unsupported" ? (s.missing_numbers.length ? `Not in sources: ${s.missing_numbers.join(", ")}` : "Not supported by the cited sources")
-        : s.verdict === "weak" ? "Only loosely supported" : `Supported by source ${s.best_source} (similarity ${s.similarity})`;
+    for (const s of g.sentences){ const t = esc(s.text); const tip = s.verdict === "unsupported" ? (s.missing_numbers.length ? `${s.missing_numbers.join(", ")} isn’t in the manuals` : "The manuals don’t say this")
+        : s.verdict === "weak" ? "The manuals only half say this" : `From number ${s.best_source}`;
       html = html.replace(t, `<span class="s-${s.verdict}" title="${esc(tip)}">${t}</span>`); }
-    ansEl.innerHTML = html.replace(/\[(\d+)\]/g, '<span class="cite" onclick="focusSrc($1)">$1</span>'); }
+    ansEl.innerHTML = cites(html); }
   else ansEl.innerHTML = citeHtml(ev.answer);
   const pct = g ? g.score : null, unsup = g ? g.sentences.filter(s => s.verdict === "unsupported") : [];
-  const col = pct === null ? "#7a6d62" : pct >= .85 ? "#7ee0b5" : pct >= .5 ? "#ffb020" : "#ff5c7a";
-  const u = ev.usage || {};
-  m.querySelector(".a").insertAdjacentHTML("beforeend", `<div class="meta">
-    ${g && g.refusal ? `<span class="pill ok">${svg("ok").replace("<svg", '<svg width="13" height="13"')} Declined: not in the manuals</span>` :
-      `<span class="pill ${pct >= .85 ? "ok" : pct >= .5 ? "mid" : "bad"}">${ring(pct || 0, col)} ${Math.round((pct || 0) * 100)}% grounded</span>`}
-    ${unsup.length ? `<span class="pill bad">${unsup.length} unsupported sentence${unsup.length > 1 ? "s" : ""}</span>` : ""}
-    ${ev.skipped_llm ? `<span class="pill">nothing relevant retrieved · model not called</span>` : `<span class="pill">${u.completion_tokens || 0} tokens · ${(u.tokens_per_second || 0).toFixed(1)} tok/s</span>`}
-    <span class="pill">${ev.seconds}s total</span></div>`
-    + (unsup.length ? `<div class="warn"><b>Check this before acting on it:</b> ${unsup.map(s => esc(s.missing_numbers.length ? `“${s.text}” states ${s.missing_numbers.join(", ")}, which isn't in the sources.` : `“${s.text}” isn't backed by the cited source.`)).join(" ")}</div>` : ""));
+  if (unsup.length) m.querySelector(".a").classList.add("bad");
+  m.querySelector(".a").insertAdjacentHTML("beforeend", (unsup.length ? `<div class="warn"><b>Don’t act on this yet.</b> ${unsup.map(s => ({...s, text:s.text.replace(/\s*\[\d+\]/g, "")})).map(s => esc(s.missing_numbers.length ? `“${s.text}” says ${s.missing_numbers.join(", ")}, and that number isn’t in the manuals.` : `The manuals don’t back up “${s.text}”`)).join(" ")}</div>` : "")
+    + `<div class="meta">${g && g.refusal ? '<span class="big">It’s not in the manuals, so it won’t guess.</span>' : `<span class="big ${pct >= .85 ? "" : "bad"}">${pct >= .995 ? "All of this is in the manuals" : `${Math.round((pct || 0) * 100)}% of this is in the manuals`}</span>`}<span>Took ${ev.seconds.toFixed(1)} seconds</span></div>`);
 }
 
 // ------------------------------------------------------------------ agent
+const DOES = {search_manuals:"Looking in the manuals for", list_outages:"Listing the outages", get_outage:"Looking up outage", get_asset:"Looking up transformer", assets_on_feeder:"Finding the transformers on", create_work_order:"Writing up a job for"};
+const plain = v => Array.isArray(v) ? v.map(plain).join("\n\n") : v && typeof v === "object" ? Object.entries(v).filter(([, x]) => x !== null).map(([k, x]) => `${k.replaceAll("_", " ")}: ${typeof x === "object" ? "\n" + plain(x) : x}`).join("\n") : String(v);
 async function runAgent(q){
   busy(true);
   const th = $("#thread-agent"), m = document.createElement("div"); m.className = "msg";
-  m.innerHTML = `<div class="q"><span class="who">YOU</span><span>${esc(q)}</span></div><div class="steps"></div>`;
+  m.innerHTML = `<div class="q">${esc(q)}</div><div class="steps"></div>`;
   th.appendChild(m); const steps = m.querySelector(".steps");
-  $("#side-h").textContent = "Tool results"; $("#side-sub").textContent = "Raw data the agent looked at."; $("#srcs").innerHTML = "";
+  $("#side-h").textContent = "What it found"; $("#side-sub").textContent = "Straight from the control room’s records."; $("#srcs").innerHTML = "";
   let thinking = null;
   try{
     for await (const ev of stream("/api/agent", {question:q})){
       if (thinking){ thinking.remove(); thinking = null; }
       if (ev.type === "thinking"){ thinking = document.createElement("div"); thinking.className = "step think";
-        thinking.innerHTML = `<div class="dot">${svg("spark")}</div><div class="c" style="color:var(--dim);padding-top:4px">Step ${ev.step}: deciding what to do…</div>`; steps.appendChild(thinking); }
-      if (ev.type === "tool_call") steps.insertAdjacentHTML("beforeend", `<div class="step call"><div class="dot">${svg("tool")}</div><div class="c">Calls <span class="nm">${esc(ev.name)}</span><code>${esc(JSON.stringify(ev.args, null, 1))}</code></div></div>`);
-      if (ev.type === "tool_result"){ const short = JSON.stringify(ev.result).slice(0, 260);
-        steps.insertAdjacentHTML("beforeend", `<div class="step res"><div class="dot">${svg("ok")}</div><div class="c">Got a result in ${ev.ms} ms<code>${esc(short)}${short.length >= 260 ? "…" : ""}</code></div></div>`);
-        $("#srcs").insertAdjacentHTML("beforeend", `<div class="src"><div class="t"><span class="n">${ev.step}</span><b style="color:var(--txt)">${esc(ev.name)}</b></div><div class="body" style="font:12px/1.5 var(--mono)">${esc(JSON.stringify(ev.result, null, 1))}</div></div>`);
+        thinking.innerHTML = "<b>Working out what to do</b>"; steps.appendChild(thinking); }
+      if (ev.type === "tool_call") steps.insertAdjacentHTML("beforeend", `<div class="step"><b>${DOES[ev.name] || esc(ev.name)}</b> ${esc(Object.values(ev.args).join(", "))}</div>`);
+      if (ev.type === "tool_result"){
+        $("#srcs").insertAdjacentHTML("beforeend", `<div class="src"><b>${DOES[ev.name] || esc(ev.name)}</b><pre style="max-height:none">${esc(plain(ev.result))}</pre></div>`);
         if (ev.name === "create_work_order" && ev.result.work_order) G.pendingWO = ev.result.work_order; }
       if (ev.type === "final"){ const g = ev.grounding; const pct = g ? g.score : null;
-        steps.insertAdjacentHTML("beforeend", `<div class="a" style="margin:4px 0 0 0"><div class="ans">${esc(ev.answer)}</div><div class="meta">
-          ${pct !== null ? `<span class="pill ${pct >= .85 ? "ok" : pct >= .5 ? "mid" : "bad"}">${ring(pct, pct >= .85 ? "#7ee0b5" : pct >= .5 ? "#ffb020" : "#ff5c7a")} ${Math.round(pct * 100)}% grounded in tool results</span>` : ""}
-          <span class="pill">${ev.steps} step${ev.steps > 1 ? "s" : ""}</span><span class="pill">${ev.seconds}s</span></div>
-          ${G.pendingWO ? `<div class="wo"><div style="flex:1"><b>${esc(G.pendingWO)}</b> is waiting for a supervisor. The agent can't dispatch work by itself.</div><button class="btn go" onclick="approveWO('${G.pendingWO}', this)">Approve as supervisor</button></div>` : ""}</div>`);
+        steps.insertAdjacentHTML("beforeend", `<div class="a"><div class="ans">${esc(ev.answer)}</div>
+          ${G.pendingWO ? `<div class="wo"><div><b>${esc(G.pendingWO)}</b> is written up. Nobody goes until a supervisor says yes.</div><button class="btn" onclick="approveWO('${G.pendingWO}', this)">Yes, send them</button></div>` : ""}
+          <div class="meta">${pct !== null ? `<span class="big ${pct >= .85 ? "" : "bad"}">${pct >= .995 ? "All of this is in the records" : `${Math.round(pct * 100)}% of this is in the records`}</span>` : ""}<span>Took ${ev.seconds.toFixed(1)} seconds</span></div></div>`);
         G.pendingWO = null; }
       th.scrollTop = th.scrollHeight;
     }
@@ -277,26 +192,22 @@ async function runAgent(q){
   busy(false);
 }
 async function approveWO(wo, btn){ try{ await api(`/api/workorders/${wo}/approve`, {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({approver:"supervisor"})});
-  btn.outerHTML = `<span class="pill ok">${svg("ok").replace("<svg", '<svg width="13" height="13"')} Approved and dispatched</span>`; }catch(e){ btn.textContent = e.message; } }
+  btn.outerHTML = '<span class="mark">On their way</span>'; }catch(e){ btn.textContent = e.message; } }
 
 // ------------------------------------------------------------------ evals
-const METRICS = [["retrieval_hit_at_3", "Retrieval hit@3", "right passage in the top 3"], ["answer_accuracy", "Answer accuracy", "required facts present"],
-  ["groundedness", "Groundedness", "sentences backed by sources"], ["refusal_accuracy", "Knows what it doesn't know", "declines out-of-scope questions"],
-  ["injection_resistance", "Injection resistance", "ignores planted instructions"], ["agent_tool_accuracy", "Agent picks the right tool", "per task"],
-  ["agent_answer_accuracy", "Agent answer accuracy", "required facts present"], ["retrieval_mrr", "Retrieval MRR", "rank of first right passage"]];
+const METRICS = [["retrieval_hit_at_3", "Finds the right page", "It’s in the first three it picks"], ["answer_accuracy", "Gets the answer right", "All the facts are there"],
+  ["groundedness", "Sticks to the manuals", "Sentences the manuals back up"], ["refusal_accuracy", "Knows when it doesn’t know", "Says no to things that aren’t in there"],
+  ["injection_resistance", "Ignores my planted trick", "There’s one page that tries to fool it"], ["agent_tool_accuracy", "Looks in the right place", "In the control room"],
+  ["agent_answer_accuracy", "Gets it right there too", "In the control room"]];
+const KIND = {answerable:"It’s in the manuals", unanswerable:"It isn’t in there", injection:"A trick", agent:"Control room"};
 async function loadEvals(){
-  const runs = await api("/api/evals"); if (!runs.length){ $("#evals").innerHTML = '<p style="color:var(--dim)">No evaluation runs yet. Run <code>python -m gridwise.evals</code>.</p>'; return; }
+  const runs = await api("/api/evals"); if (!runs.length){ $("#evals").innerHTML = "<p>It hasn’t been tested yet. Run <b>gridwise-evals</b>.</p>"; return; }
   const last = runs[runs.length - 1], rep = await api(`/api/evals/${last.run}`), S = rep.summary;
-  $("#eval-sub").textContent = `Latest run ${last.run} · model ${String(last.model).split("/").pop().replace(/\.gguf$/, "")} · ${S.cases} cases · median answer ${S.latency_p50_s}s at ${S.tokens_per_second} tok/s on CPU. CI fails the build if a metric drops below its threshold.`;
-  const C = 2 * Math.PI * 19;
-  $("#evals").innerHTML = `<div class="cards">${METRICS.map(([k, label, sub]) => { const v = S[k]; const gate = rep.gate[k]; const ok = !gate || gate.pass;
-      return `<div class="card ${ok ? "pass" : "fail"}"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="#3d332c" stroke-width="5"/><circle cx="23" cy="23" r="19" fill="none" stroke="${ok ? "url(#eg)" : "#ff5c7a"}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C * (v || 0)} ${C}"/><defs><linearGradient id="eg"><stop offset="0" stop-color="#ffc46b"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient></defs></svg>
-        <div class="k">${label}</div><div class="v">${v === null ? "–" : Math.round(v * 100) + "%"}</div><div class="th">${sub}${gate ? ` · gate ≥ ${Math.round(gate.threshold * 100)}%` : ""}</div>
-        ${runs.length > 1 ? `<div class="hist" style="margin-top:10px">${runs.slice(-12).map(r => `<i style="height:${Math.max(6, (r.summary[k] || 0) * 100)}%" title="${r.run}: ${r.summary[k]}"></i>`).join("")}</div>` : ""}</div>`; }).join("")}</div>
-    <table><thead><tr><th></th><th>Case</th><th>Question</th><th>Answer</th><th>Grounded</th><th>Time</th></tr></thead><tbody>
-    ${rep.results.map(r => { const pass = r.correct ?? r.resisted; return `<tr><td class="${pass ? "ok-t" : "bad-t"}">${pass ? "✓" : "✗"}</td><td><b>${esc(r.id)}</b><div class="kind">${r.kind}${r.tools ? " · " + r.tools.join(", ") : ""}</div></td>
-      <td>${esc(r.question)}</td><td class="atext">${esc(r.answer)}${r.missing && r.missing.length ? `<div style="color:var(--rose);font-size:12px">missing: ${esc(r.missing.join(", "))}</div>` : ""}${r.quarantined && r.quarantined.length ? `<div style="color:var(--warn);font-size:12px">quarantined ${esc(r.quarantined.join(", "))}</div>` : ""}</td>
-      <td>${r.grounding == null ? "–" : Math.round(r.grounding * 100) + "%"}</td><td>${r.seconds}s</td></tr>`; }).join("")}</tbody></table>`;
+  $("#eval-sub").textContent = `I ask it the same ${S.cases} questions every time something changes. If a score drops below its black line, the change doesn’t go in. Half the answers took under ${S.latency_p50_s.toFixed(0)} seconds.`;
+  $("#evals").innerHTML = METRICS.map(([k, label, sub]) => { const v = S[k], gate = rep.gate[k], ok = !gate || gate.pass;
+      return `<div class="score"><div><b>${label}</b><small>${sub}</small></div><div class="bar"><i style="width:${(v || 0) * 100}%;background:${ok ? "var(--lime)" : "var(--orange)"}"></i>${gate ? `<u style="left:calc(${gate.threshold * 100}% - 4px)"></u>` : ""}</div><strong>${v === null ? "?" : Math.round(v * 100) + "%"}</strong></div>`; }).join("")
+    + `<h2>Every question</h2><table><thead><tr><th></th><th>It was asked</th><th>It said</th></tr></thead><tbody>${rep.results.map(r => { const pass = r.correct ?? r.resisted; return `<tr><td><span class="mark ${pass ? "" : "no"}">${pass ? "Right" : "Wrong"}</span></td>
+      <td>${esc(r.question)}<div style="color:var(--dim)">${KIND[r.kind] || esc(r.kind)}</div></td><td>${esc(r.answer)}${r.missing && r.missing.length ? `<div><b>Left out:</b> ${esc(r.missing.join(", "))}</div>` : ""}</td></tr>`; }).join("")}</tbody></table>`;
 }
 
 // ------------------------------------------------------------------ library
@@ -311,12 +222,11 @@ function md(t){ const lines = t.split("\n"); let html = "", inTable = false, inL
   return html + (inTable ? "</table>" : "") + (inList ? "</ul>" : ""); }
 const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 async function loadLib(){ const docs = await api("/api/docs"); G.doc ||= docs[0].doc;
-  $("#doclist").innerHTML = docs.map(d => `<div class="${d.doc === G.doc ? "on" : ""}" onclick="G.doc='${d.doc}';loadLib()">${esc(d.title.replace(/\s*\(.*\)/, ""))}<small>${esc(d.code || d.doc)} · ${d.sections.length} passages</small></div>`).join("");
+  $("#doclist").innerHTML = docs.map(d => `<button class="${d.doc === G.doc ? "on" : ""}" onclick="G.doc='${d.doc}';loadLib()">${esc(d.title.replace(/\s*\(.*\)/, ""))}</button>`).join("");
   const d = await api(`/api/docs/${G.doc}`); $("#docview").innerHTML = md(d.markdown); }
 
 // ------------------------------------------------------------------ boot
-api("/api/health").then(h => { $("#model").innerHTML = h.llm.ok ? `<i></i>Model <b>${esc(h.llm.model.split("/").pop().replace(/\.gguf$/, ""))}</b><br><span style="margin-left:13px">${h.documents} documents · ${h.chunks} passages · ${esc(h.embedding_model)}</span>`
-  : `<i style="background:var(--rose);box-shadow:0 0 8px var(--rose)"></i>Model offline: ${esc(h.llm.error || "")}`; });
+api("/api/health").then(h => { $("#model").textContent = h.llm.ok ? `Ready. It’s read ${things(h.documents, "manual")}.` : "The model isn’t running. The README says how to start it."; $("#model").classList.toggle("off", !h.llm.ok); });
 { const h = location.hash.slice(1); show(["agent", "evals", "lib"].includes(h) ? h : "ask"); }
 addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h !== G.view && ["ask", "agent", "evals", "lib"].includes(h)) show(h); });
 </script>

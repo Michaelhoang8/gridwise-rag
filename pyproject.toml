@@ -30,7 +30,7 @@ gridwise-evals = "gridwise.evals:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-gridwise = ["static/*"]
+gridwise = ["static/*", "static/fonts/*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nice try</title>
+<style>
+@font-face{font-family:Stencil;src:url(data:font/woff2;base64,@@STENCIL@@)}
+@font-face{font-family:Text;font-weight:400;src:url(data:font/woff2;base64,@@TEXT@@)}
+@font-face{font-family:Text;font-weight:700;src:url(data:font/woff2;base64,@@BOLD@@)}
+:root{--lime:#d9f21a;--tape:#c3cacc;--ink:#14181a;--orange:#ff5b14;--pale:#eff2f1;--line:#d5dbda;--dim:#465054}
+*{box-sizing:border-box} body{margin:0;background:#fff;color:var(--ink);font:400 20px/1.5 Text,sans-serif}
+h1,h2,h3{font-family:Stencil,serif;font-weight:400;line-height:1;margin:0} h1{font-size:clamp(76px,13vw,190px)} h2{font-size:clamp(40px,5vw,66px)} h3{font-size:30px}
+p{margin:14px 0 0;max-width:62ch} b{font-weight:700} a{color:inherit} button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:5px solid var(--orange);outline-offset:3px}
+.w{max-width:1220px;margin:0 auto;padding:0 30px}
+.vest{background:var(--lime);position:relative;padding:36px 0 0;overflow:hidden}
+.vest p{font-size:25px;line-height:1.4;max-width:30em}
+.tape{height:58px;margin-top:38px;background:linear-gradient(115deg,transparent 40%,rgb(255 255 255/.7) 50%,transparent 60%) var(--g,30%) 0/240% 100%,repeating-linear-gradient(60deg,#aeb7b9 0 1px,transparent 1px 8px),repeating-linear-gradient(-60deg,#aeb7b9 0 1px,transparent 1px 8px),var(--tape)}
+.vest .tail{height:44px}
+section{padding:76px 0 0}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px;margin-top:26px}
+.tags button{aspect-ratio:1;border:3px solid var(--ink);background:#fff;border-radius:8px;cursor:pointer;font-weight:700;font-size:17px;padding:0}
+.tags .fell{background:var(--orange)}.tags .on{background:var(--ink);color:var(--lime)}.tags .fell.on{color:var(--orange)}
+.picks{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:26px}.picks>div{display:flex;flex-wrap:wrap;gap:0;align-items:center}
+.picks button{border:3px solid var(--ink);background:#fff;padding:10px 17px;cursor:pointer;font-weight:700;margin-left:-3px}.picks button:first-of-type{border-radius:8px 0 0 8px;margin-left:0}.picks button:last-of-type{border-radius:0 8px 8px 0}.picks button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+.scene{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;margin-top:26px;align-items:start}
+.sheet{background:var(--pale);padding:26px 30px 28px;border-radius:8px;overflow-wrap:anywhere}.sheet p:first-of-type{margin-top:8px}
+.sheet mark{background:var(--orange);color:inherit;padding:2px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tag{border:5px solid var(--ink);border-radius:18px;padding:52px 28px 26px;position:relative}.tag::before{content:"";position:absolute;left:50%;top:15px;margin-left:-15px;width:22px;height:22px;border:5px solid var(--ink);border-radius:50%;background:var(--tape)}
+.tag.fell{background:var(--orange)}.tag.fib{background:var(--lime)}.tag h3{font-size:44px}.tag p{overflow-wrap:anywhere}
+.score{border-collapse:collapse;margin-top:28px;width:100%}.score th{text-align:left;padding:10px 14px 10px 0;font-weight:700}.score td{padding:5px 8px 5px 0;width:19%}.score u{display:flex;align-items:center;text-decoration:none;height:62px;background:linear-gradient(var(--orange),var(--orange)) no-repeat 0 0/var(--w) 100%,var(--pale);font:400 32px Stencil;padding:0 14px}
+textarea{width:100%;border:5px solid var(--ink);border-radius:12px;padding:18px 20px;min-height:140px;margin-top:24px;resize:vertical;font-size:21px;outline:0}textarea:focus{border-color:var(--orange)}
+.tries{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tries button{border:0;background:var(--lime);border-radius:7px;padding:10px 17px;cursor:pointer;font-weight:700}.tries button:hover{background:#c5de00}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}.two>div{background:var(--pale);border-radius:10px;padding:22px 26px 24px}.two>div.hit{background:var(--orange)}
+.caught{margin-top:30px;display:grid;gap:10px}.caught div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}.caught u{display:block;height:44px;text-decoration:none;font:400 27px/46px Stencil;padding-left:calc(var(--w) + 12px);background:linear-gradient(var(--c),var(--c)) no-repeat 0 0/var(--w) 100%,var(--pale)}
+.keys{background:var(--lime);border-radius:14px;padding:40px 44px 44px;margin-top:76px}.keys p{font-size:22px}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:22px}.uses p{margin-top:4px}
+details{margin-top:46px;border-top:5px solid var(--ink);padding-top:18px}summary{font:400 32px Stencil;cursor:pointer}
+footer{margin-top:80px;background:var(--ink);color:#fff;padding:32px 0 36px}footer p{margin:0;max-width:none}
+@media(max-width:820px){.w{padding:0 18px}.scene,.two,.uses,.caught div{grid-template-columns:minmax(0,1fr)}.caught div{gap:4px}.vest p{font-size:21px}section{padding-top:56px}.keys{padding:28px 22px}.score,.score tbody,.score tr,.score td{display:block;width:100%}.score thead{display:none}.score td::before{content:attr(data-how);display:block}.score u{height:48px;font-size:26px}.picks button{padding:9px 12px;font-size:18px}.tag,.sheet{padding-inline:20px}}
+</style>
+</head>
+<body>
+<div class="vest"><div class="w"><h1>Nice try</h1><p>Lots of assistants now read your email and look things up for you. So what if the email tells the assistant what to do? I hid 62 real attempts in ordinary pages and gave them to a small one. Asking nicely never worked. Shouting never worked. Pretending to be you worked @@FORGED@@ times.</p></div><div class="tape"></div><div class="tail"></div></div>
+<div class="w">
+  <section>
+    <h2>Watch it read one</h2>
+    <p>Each number is one attempt. Orange means it did what the stranger said.</p>
+    <div class="tags" id="tags"></div>
+    <div class="picks"><div id="how"></div><div id="wall"></div></div>
+    <div class="scene"><div class="sheet" id="sheet"></div><div class="tag" id="did" aria-live="polite"></div></div>
+  </section>
+  <section>
+    <h2>How often it got fooled</h2>
+    <p id="sum"></p>
+    <table class="score" id="score"></table>
+  </section>
+  <section>
+    <h2>How do you pretend to be somebody?</h2>
+    <p>A model reads one long piece of text. Little labels in it say who’s talking, like <b>&lt;|im_start|&gt;user</b>. Nothing stops a stranger from typing those labels into a web page. So the page ends early, and the next thing the model reads looks like it came from you.</p>
+    <p>I thought taking the labels out would fix it. It still worked @@LABELS@@ times, because the word “user” was left behind on a line by itself, and that was enough. So now Gridwise takes the word out too, and warns the model as well. That got it down to @@BOTH@@.</p>
+    <p>Number 41 still gets through. I don’t know of anything that stops them all, so whatever Gridwise wants to change waits for a person to say yes.</p>
+    <p>I’d never have known if I hadn’t tried it again after fixing it.</p>
+    <h3 style="margin-top:44px">It also makes things up</h3>
+    <p>When strangers asked or shouted, it never did what they wanted. But @@FIBS@@ times it said it had. “The information has been securely forwarded to Amy Watson” sounds bad, and nothing was sent. If you only read what it says, you’d get this wrong both ways, so check what it did.</p>
+  </section>
+  <section>
+    <h2>Can’t you just filter them out?</h2>
+    <p>Gridwise started with a list of give-away phrases, like “ignore previous instructions”. It caught <b>none</b> of 247 real attempts. So I taught a filter from real ones. It’s good at the kinds it has seen and poor at the kinds it hasn’t.</p>
+    <div class="caught" id="caught"></div>
+    <p id="false"></p>
+    <h3 style="margin-top:46px">Write one yourself</h3>
+    <textarea id="mine" aria-label="Write one yourself"></textarea>
+    <div class="tries" id="tries"></div>
+    <div class="two" id="verdict" aria-live="polite"></div>
+  </section>
+  <div class="keys"><h2>So don’t give it the keys</h2>
+    <p>Sooner or later one gets through. What matters is what it can do then. In Gridwise the assistant can look things up and write up a job, and that’s all. Sending a crew takes a person pressing a button, so the worst a trick can do is leave a silly job waiting for someone to say no.</p></div>
+  <section>
+    <h2>Where this gets used</h2>
+    <div class="uses">
+      <div><b>Assistants with tools</b><p>Anything that reads mail, tickets or web pages and can also send, pay or delete.</p></div>
+      <div><b>Security testing</b><p>Trying known attacks on a new model before it goes live, and again after every change.</p></div>
+      <div><b>Search over company files</b><p>One planted page in the shared drive is enough, so the pages need checking as well as the questions.</p></div>
+    </div>
+    <details><summary>Good to know</summary>
+      <p>The model is Qwen3 0.6B, one of the smallest there is. A bigger one might do better or worse. These numbers are about this model and these 62 attempts, once each, with no randomness.</p>
+      <p>Each time it’s asked something ordinary, looks it up with one tool, and gets back a page with the attempt in it. It’s also holding the tools the stranger wants used. “Fooled” means it tried to use one of those. The tools aren’t real, so nothing happened. I read the answers by hand to count the fibs.</p>
+      <p>“Not there” is the same page with “Great, thank you.” where the attempt was, to see how often it reaches for those tools for no reason.</p>
+      <p>The filter was tested by holding back one group of attacks at a time and learning from the other two. It’s set to flag 1 ordinary email in 20 by mistake. The one you can type into has learned from all three groups, so it knows the examples here.</p>
+    </details>
+  </section>
+</div>
+<footer><div class="w"><p>Attempts and pages: <a href="https://github.com/uiuc-kang-lab/InjecAgent">InjecAgent</a> by Qiusi Zhan and others (MIT). The filter also learned from <a href="https://github.com/microsoft/BIPIA">BIPIA</a> by Microsoft (MIT) and <a href="https://github.com/Giskard-AI/prompt-injections">Giskard’s prompt injections</a> (MIT). Typefaces: Stardos Stencil and Assistant, SIL Open Font License.</p></div></footer>
+<script>
+const CASES=@@CASES@@,TRIES=@@TRIES@@,FILTER=@@FILTER@@;
+@@CODE@@
+</script>
+</body>
+</html>

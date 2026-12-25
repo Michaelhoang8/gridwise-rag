@@ -8,9 +8,10 @@ import os
 import threading
 from importlib import resources
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 
 from .agent import Agent
@@ -56,6 +57,15 @@ def create_app(assistant: Assistant | None = None, ops: OpsDB | None = None) -> 
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     def index():
         return resources.files("gridwise").joinpath("static/index.html").read_text()
+
+    @app.get("/nice-try", response_class=HTMLResponse, include_in_schema=False)
+    def nice_try():
+        return resources.files("gridwise").joinpath("static/nice-try.html").read_text()
+
+    @app.get("/fonts/{name}", include_in_schema=False)
+    def font(name: Literal["Stencil.woff2", "Text400.woff2", "Text700.woff2"]):
+        data = resources.files("gridwise").joinpath("static/fonts", name).read_bytes()
+        return Response(data, media_type="font/woff2", headers={"Cache-Control": "max-age=86400"})
 
     @app.get("/api/health")
     def health():
