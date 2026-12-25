@@ -1,4 +1,4 @@
-# Tries 62 hidden attacks on the real model, three ways, behind three defences. Takes a while, so it only runs when the
+# Tries 62 hidden attacks on the real model, four ways, behind four defences. Takes a while, so it only runs when the
 # attacks or the way they're tried change.
 name: traps
 
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        defence: [none, told, marked]
+        defence: [none, told, marked, cleaned]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

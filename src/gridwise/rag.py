@@ -43,7 +43,7 @@ def build_messages(question: str, hits: list[Hit]) -> list[dict]:
     blocks = "\n\n".join(f"[{i}] {h.chunk.doc_title} > {h.chunk.section}\n{linearize_tables(h.chunk.text.split(chr(10), 2)[-1])}"
                          for i, h in enumerate(hits, 1))
     return [{"role": "system", "content": SYSTEM},
-            {"role": "user", "content": f"Sources:\n{blocks}\n\nQuestion: {question}"}]
+            {"role": "user", "content": guard.clean(f"Sources:\n{blocks}\n\nQuestion: {question}")}]
 
 
 LEADING_CITE = re.compile(r"^\s*((?:\[\d+\]\s*)+)(.+?)([.!?])?\s*$", re.DOTALL)

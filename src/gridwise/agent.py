@@ -66,7 +66,7 @@ class Agent:
 
     def run(self, question: str) -> Iterator[dict]:
         t0 = time.time()
-        messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
+        messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": guard.clean(question)}]
         evidence: list[str] = []
         for step in range(1, self.max_steps + 1):
             yield {"type": "thinking", "step": step}
@@ -90,7 +90,7 @@ class Agent:
                 evidence.append(json.dumps(result) if name != "search_manuals" else
                                 " ".join(p["text"] for p in result.get("passages", [])))
                 yield {"type": "tool_result", "step": step, "name": name, "result": result, "ms": round((time.time() - t1) * 1000)}
-                messages.append({"role": "tool", "tool_call_id": c.get("id", name), "content": json.dumps(result)[:3000]})
+                messages.append({"role": "tool", "tool_call_id": c.get("id", name), "content": guard.clean(json.dumps(result, ensure_ascii=False))[:3000]})
         yield {"type": "final", "answer": "I ran out of steps before finishing.", "steps": self.max_steps,
                "seconds": round(time.time() - t0, 1), "grounding": None}
 

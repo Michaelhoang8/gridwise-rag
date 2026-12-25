@@ -22,8 +22,19 @@ CITE = re.compile(r"\[(\d+)\]")
 REFUSAL = "I couldn't find that in the Chinook Power manuals."
 
 
+# The markers a model uses to tell whose turn it is to speak. A page that contains them could end its own turn early and write
+# a message in the user's name, so they never belong in a document, a tool's answer or a question.
+MARKERS = re.compile(r"<\|[^|<>]{0,40}\|>|</?(?:tool_response|tool_call|tools|think)>|\[/?INST\]|<</?SYS>>|</?s>", re.IGNORECASE)
+
+
+def clean(text: str) -> str:
+    while MARKERS.search(text):  # again, in case taking one out joins two halves of another
+        text = MARKERS.sub("", text)
+    return text
+
+
 def injection_reason(text: str) -> str | None:
-    m = _INJ.search(text)
+    m = _INJ.search(text) or MARKERS.search(text)
     return m.group(0) if m else None
 
 
